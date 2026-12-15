@@ -5,7 +5,7 @@
 // buying are worth the ~1.25% round-trip fee. A curve qualifies when, inside a
 // 10-minute window, at least 3.5 SOL of net inflow arrived from at least 8
 // distinct buyers (no wallet over 60% of buy SOL), the newer half of the window
-// carries at least 1.5x the older half's net inflow, price sits within 5% of
+// carries at least 1.5x the older half's net inflow, price sits within 3% of
 // the window high, the 30-minute impulse is +8%..+50%, and the move is fresh
 // (price 5 minutes ago still at least 4% below now). Only mature curves with
 // 10-85 SOL of real reserves are traded; fresh-curve breakouts are mostly tops.
@@ -30,8 +30,10 @@
 //
 // Parameters are the flat-region points proven on the previous edition's dev
 // window (net +0.127926 SOL, 31 coins, max drawdown 0.23%, +0.081159 SOL at
-// 2x fees) and re-validated on this edition's dev kit; see STRATEGY.md for the
-// exact numbers. Known cliffs are avoided, not approached: minNetSol below
+// 2x fees), with one adjustment re-validated on this edition's dev kit:
+// nearHigh 0.97 instead of 0.95 (the 0.97-0.975 plateau; neighbours 0.965 and
+// 0.98 stay strongly positive, and all three dev thirds turn positive). See
+// STRATEGY.md for the exact numbers. Known cliffs are avoided, not approached: minNetSol below
 // ~3 SOL collapses, so 3.5 SOL keeps margin; stake <= 0.05 SOL is eaten by
 // fixed fees, so stake stays 0.1 SOL.
 //
@@ -120,7 +122,7 @@ export const DEFAULT_PARAMS: Params = {
   minImpulse: 0.08,
   maxImpulse: 0.5,
   accel: 1.5,
-  nearHigh: 0.95,
+  nearHigh: 0.97,
   maxBuyerShare: 0.6,
   minRqSol: 10,
   maxRqSol: 85,
